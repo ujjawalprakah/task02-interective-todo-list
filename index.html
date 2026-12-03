@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive To-Do List | Task 02</title>
+  <!-- Google Fonts for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <!-- Header Section -->
+    <header class="app-header">
+      <div>
+        <h1>My Tasks</h1>
+        <p id="current-date" class="subtitle"></p>
+      </div>
+      <div class="progress-badge" id="progress-text">0% Done</div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-bar"></div>
+    </div>
+
+    <!-- Add Task Form -->
+    <form id="todo-form" class="todo-form" novalidate>
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-add" aria-label="Add task">
+        <span>+ Add</span>
+      </button>
+    </form>
+    <p id="error-msg" class="error-msg" aria-live="polite"></p>
+
+    <!-- Filter Controls -->
+    <div class="controls-bar">
+      <div class="filters" role="tablist">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <span id="items-left" class="items-left">0 items left</span>
+    </div>
+
+    <!-- Dynamic Task List -->
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <!-- Empty State Message -->
+    <div id="empty-state" class="empty-state hidden">
+      <p>No tasks found here. Add a new task above to get started!</p>
+    </div>
+
+    <!-- Footer Actions -->
+    <footer class="app-footer">
+      <small class="hint">Tip: Double-click a task to edit it</small>
+      <button type="button" id="clear-completed" class="btn-clear">Clear Completed</button>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- External JavaScript -->
+  <script src="/script.js"></script>
+</body>
+</html>
